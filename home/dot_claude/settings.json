@@ -120,7 +120,6 @@
   "outputStyle": "Concise",
   "language": "Japanese",
   "effortLevel": "medium",
-  "advisorModel": "fable",
   "tui": "fullscreen",
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
