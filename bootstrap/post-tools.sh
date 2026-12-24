@@ -29,6 +29,12 @@ done
 )
 chmod -R go-w "${XDG_DATA_HOME:-$HOME/.local/share}/sheldon"
 
+# Agent skills ([skills] in ~/.config/mise/config.toml): mise install fetches them,
+# but the links in skills.global_dirs point at a per-commit directory and only
+# `mise skills sync` moves them. --prune drops links mise made for removed skills
+# (links it did not make, e.g. orca's, are left alone).
+mise skills sync --global --prune
+
 # herdr plugins: "<plugin_id> <repo>". Install dir layout differs across herdr
 # versions, so ask herdr what is installed. kukv.github-dash (moved to the
 # octoscope tool) and official.browser (deprecated upstream) no longer ship a
