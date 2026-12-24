@@ -59,11 +59,6 @@ ruby = "4"
 
 # [tools.go]
 go = "latest"
-golangci-lint = "latest"
-gomigrate = "latest"
-gotestsum = "latest"
-skeema = "latest"
-"go:golang.org/x/tools/cmd/godoc" = "latest"
 
 # [tools.kubernetes]
 kubectl = "latest"
@@ -75,9 +70,6 @@ flux2 = "latest"
 # [tools.vcs]
 github-cli = "latest"
 lazygit = "latest"
-act = "latest"
-action-validator = "latest"
-actionlint = "latest"
 
 # [tools.shells]
 neovim = "latest"
@@ -90,7 +82,6 @@ jq = "latest"
 
 # [tools.yaml]
 yq = "latest"
-"pipx:yamllint" = "latest"
 
 # [tools.ansible]
 "pipx:ansible-lint" = "latest"
@@ -104,21 +95,13 @@ rust = "latest"
 "npm:@openai/codex" = "latest"
 "npm:@drawio/mcp" = "latest"
 
-# [tools.testing]
-"npm:playwright" = "latest"
-
 # [tools.hashicorp]
 terraform = "latest"
-opentofu = "latest"
-packer = "latest"
 
 # [tools.network]
 cloudflared = "latest"
 
 # [tools.cli]
-fzf = "latest"
-eza = "latest"
-bat = "latest"
 ghq = "latest"
 # zsh plugins (~/.config/sheldon/plugins.toml); ~/.zshrc runs `sheldon source`
 sheldon = "latest"
@@ -128,7 +111,6 @@ sheldon = "latest"
 # [tools.aws]
 aws-cli = { version = "latest", symlink_bins = "true" }
 aws-sam = { version = "latest", symlink_bins = "true" }
-"npm:aws-cdk" = "latest"
 
 # ==========================================================================
 # skills
