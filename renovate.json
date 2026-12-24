@@ -20,11 +20,21 @@
         "/^home/dot_config/mise/config\\.toml$/"
       ],
       "matchStrings": [
-        "source = \"github:(?<depName>[^\"]+)\"\\nref = \"(?<currentDigest>[0-9a-f]{40})\""
+        "source = \"github:(?<depName>[^\"]+)\"\\nref = \"(?<currentDigest>[0-9a-f]{40})\"\\n"
       ],
       "currentValueTemplate": "main",
       "packageNameTemplate": "https://github.com/{{{depName}}}",
       "datasourceTemplate": "git-refs"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^home/dot_config/mise/config\\.toml$/"
+      ],
+      "matchStrings": [
+        "source = \"github:(?<depName>[^\"]+)\"\\n(?:path = \"[^\"]*\"\\n)?ref = \"(?<currentDigest>[0-9a-f]{40})\" # (?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "github-tags"
     }
   ]
 }

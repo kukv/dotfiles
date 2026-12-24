@@ -138,23 +138,24 @@ aws-sam = { version = "latest", symlink_bins = "true" }
 # ==========================================================================
 # skills
 # ==========================================================================
+# リリースのあるリポジトリはリリースタグのコミットに固定する。renovate がタグを追従させる (renovate.json)
 [skills.herdr]
 source = "github:herdrdev/herdr"
-version = "latest"
+ref = "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01" # v0.9.5
 
 [skills.ax]
 source = "github:yusukebe/ax"
-version = "latest"
+ref = "0ddd8a748ae2401ae344f536f6e8dded890fcdbf" # v0.1.25
 
 # natural-japanese と critical-thinking
 [skills.natural-japanese]
 source = "github:coji/natural-japanese"
 path = "skills/*"
-version = "latest"
+ref = "1fb57128a2f0d160e61320154226fdc86343ee2a" # v2.0.0
 
 [skills.yomiyasu]
 source = "github:nanaism/yomiyasu"
-version = "latest"
+ref = "c39bffbcac7461f8d93c4f7c0c379d691ad947bc" # v3.6.1
 
 # タグの無いリポジトリは main のコミットに固定する。renovate が main の最新コミットへ追従させる (renovate.json)
 [skills.security-audit]
