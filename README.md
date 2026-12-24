@@ -129,7 +129,7 @@ mise dot apply    # ~ に反映
 
 ## マシンローカル設定・秘密情報
 
-マシン固有の環境変数や秘密は `~/.zshrc.local` / `~/.zprofile.local` に置きます。
+マシン固有の環境変数や秘密は `~/.zshrc.local` / `~/.zshenv.local` / `~/.zprofile.local` に置きます。
 bootstrap が**初回に一度だけ生成**し(`bootstrap/local-files.sh`)、以後は上書きせず、リポジトリにも追跡されません。
 
 ---
@@ -147,7 +147,7 @@ bootstrap が**初回に一度だけ生成**し(`bootstrap/local-files.sh`)、�
 
 ## 収録物
 
-- `~/.zshrc` / `~/.zprofile`(OS 分岐)/ `~/.gitconfig`
+- `~/.zshrc` / `~/.zshenv` / `~/.zprofile`(OS 分岐)/ `~/.gitconfig`
 - `~/.config/mise/config.toml`(ツールバージョン定義)
 - `~/.config/sheldon/plugins.toml`(zsh プラグイン)
 - `~/.config/nvim`(LazyVim、ベンダリング)

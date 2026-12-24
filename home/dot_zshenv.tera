@@ -1,0 +1,7 @@
+# Managed by mise [dotfiles] — edit home/dot_zshenv.tera in kukv/dotfiles
+# Machine-local, untracked overrides go in ~/.zshenv.local
+
+# ==========================================================================
+# = Machine-local overrides (untracked)
+# ==========================================================================
+[ -f ~/.zshenv.local ] && source ~/.zshenv.local
