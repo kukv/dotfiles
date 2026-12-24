@@ -153,4 +153,4 @@ bootstrap が**初回に一度だけ生成**し(`bootstrap/local-files.sh`)、�
 - `~/.config/nvim`(LazyVim、ベンダリング)
 - `~/.config/herdr/config.toml`(ターミナルワークスペースのキーバインド定義)
 - `~/.config/git/ignore`、`~/.claude`(CLAUDE.md / settings.json / スキル)、`~/.codex/config.toml`
-- macOS のみ: `~/.ssh/config`、iTerm2 の Dynamic Profile
+- macOS のみ: `~/.ssh/config`

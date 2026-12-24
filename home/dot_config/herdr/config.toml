@@ -75,7 +75,7 @@ description = "New tab at main worktree"
 
 # --- アプリ・プラグイン起動 ---
 # 起動系は prefix+shift+英字 に統一（prefix+英字 単体はデフォルトの
-# ペイン移動 h/j/k/l などと衝突しやすく、alt は iTerm2 の Option 設定に依存するため）。
+# ペイン移動 h/j/k/l などと衝突しやすく、alt はターミナルの Option 設定に依存するため）。
 # shift+g は new_worktree で使用済みのため github-dash のみ ctrl+g。prefix+f は空きキーなので nvim に割当。
 
 # neovim: prefix+f で popup 起動。

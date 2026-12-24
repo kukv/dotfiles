@@ -54,7 +54,6 @@ check_common() {
 
 check_linux() {
   h="$1"
-  [ ! -e "$h/Library" ] || fail "iTerm2 profile deployed on Linux"
   grep -qx '    signingkey = '"$h"'/.ssh/git_signing_key.pub' "$h/.gitconfig" || fail "default signingkey"
   if grep -q 'ssh.exe' "$h/.gitconfig"; then fail "WSL sshCommand leaked into native Linux"; fi
   if grep -q 'op-ssh-sign' "$h/.gitconfig"; then fail "signer program on native Linux"; fi
@@ -69,7 +68,6 @@ check_linux() {
 
 check_wsl() {
   h="$1"
-  [ ! -e "$h/Library" ] || fail "iTerm2 profile deployed on WSL"
   grep -qx '    sshCommand = ssh.exe' "$h/.gitconfig" || fail "WSL sshCommand"
   grep -qx '    program = op-ssh-sign-wsl.exe' "$h/.gitconfig" || fail "WSL signer"
   if grep -q 'MacOS/op-ssh-sign' "$h/.gitconfig"; then fail "macOS signer leaked into WSL"; fi
@@ -80,7 +78,6 @@ check_wsl() {
 
 check_work() {
   h="$1"
-  [ ! -e "$h/Library" ] || fail "iTerm2 profile deployed on work WSL"
   grep -qx '    sshCommand = ssh.exe' "$h/.gitconfig" || fail "work WSL sshCommand"
   if grep -q 'op-ssh-sign' "$h/.gitconfig"; then fail "1Password signer leaked into local-key gitconfig"; fi
   grep -qx '    allowedSignersFile = '"$h"'/.ssh/allowed_signers' "$h/.gitconfig" || fail "allowedSignersFile"
@@ -91,7 +88,6 @@ check_work() {
 
 check_mac() {
   h="$1"
-  [ -f "$h/Library/Application Support/iTerm2/DynamicProfiles/default_profile.json" ] || fail "iTerm2 profile missing"
   grep -qx '    program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"' "$h/.gitconfig" || fail "macOS signer"
   if grep -q 'ssh.exe' "$h/.gitconfig"; then fail "WSL routing leaked into macOS"; fi
   grep -qx 'eval "$(/opt/homebrew/bin/brew shellenv)"' "$h/.zprofile" || fail "brew shellenv"
