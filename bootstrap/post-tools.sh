@@ -37,7 +37,6 @@ while read -r id repo; do
   herdr plugin list 2>/dev/null </dev/null | grep -q "^- $id " || herdr plugin install "$repo" --yes </dev/null
 done <<'EOT'
 herdr-file-viewer smarzban/herdr-file-viewer
-hunk.diff edmundmiller/herdr-plugin-hunk
 EOT
 
 # herdr's Claude Code integration: provides ~/.claude/hooks/herdr-agent-state.sh,

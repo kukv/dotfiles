@@ -115,14 +115,6 @@ description = "Open lazygit in popup"
 width = "85%"
 height = "85%"
 
-# herdr-plugin-hunk: prefix+shift+h で worktree diff（アクション自体が split で開く）
-# prefix+h はデフォルトの focus_pane_left と衝突するため shift を付けている。
-[[keys.command]]
-key = "prefix+shift+h"
-type = "plugin_action"
-command = "hunk.diff.worktree-split"
-description = "Open worktree diff in split pane"
-
 # github-dash: prefix+ctrl+g で GitHub ダッシュボード（アクション自体が overlay で開く）
 [[keys.command]]
 key = "prefix+ctrl+g"

@@ -9,7 +9,7 @@ idiomatic_version_file_enable_tools = []
 # token 無しの初回 bootstrap でも tools の版解決がタイムアウトしないよう延ばす (旧 Ansible role と同じ 60s)
 fetch_remote_versions_timeout = "60s"
 
-minimum_release_age_excludes = ["github:kukv/octoscope", "github:kukv/hedgehug", "github:kukv/hashigo"]
+minimum_release_age_excludes = ["github:kukv/octoscope", "github:kukv/hashigo"]
 
 [settings.github]
 # gh はトークンを keyring に置くため hosts.yml に oauth_token が無く、mise の gh 連携
@@ -43,30 +43,21 @@ MISE_RUBY_COMPILE = "0"
 # ==========================================================================
 [tools]
 # [tools.jvm]
-java = [
-    "openjdk-25",
-    "openjdk-21",
-    "openjdk-17",
-]
+java = "openjdk-25"
 gradle = "latest"
-maven = "latest"
 kotlin = "latest"
 
 # [tools.node]
-node = [
-    "26",
-    "22",
-]
+node = "26"
 pnpm = "latest"
 bun = "latest"
-"npm:yarn" = "latest"
 
 # [tools.python]
 python = "3.15.3"
 uv = "latest"
 
 # [tools.ruby]
-ruby = [ "4", "3" ]
+ruby = "4"
 
 # [tools.go]
 go = "latest"
@@ -79,16 +70,9 @@ skeema = "latest"
 # [tools.kubernetes]
 kubectl = "latest"
 helm = "latest"
-helmfile = "latest"
-k3d = "latest"
-cmctl = "latest"
-argo = "latest"
 k9s = "latest"
 kustomize = "latest"
-kubeconform = "latest"
-conftest = "latest"
 flux2 = "latest"
-stern = "latest"
 
 # [tools.vcs]
 github-cli = "latest"
@@ -96,18 +80,12 @@ lazygit = "latest"
 act = "latest"
 action-validator = "latest"
 actionlint = "latest"
-jj = "latest"
-pre-commit = "latest"
-"npm:difit" = "latest"
-"npm:hunkdiff" = "latest"
 
 # [tools.shells]
-shellcheck = "latest"
 neovim = "latest"
 peco = "latest"
 # ssh extra + psycopg2-binary(PostgreSQL) / PyMySQL(MySQL) ドライバを注入
 "pipx:sqlit-tui" = { version = "latest", extras = "ssh", uvx_args = "--with psycopg2-binary --with PyMySQL" }
-"npm:backlog.md" = "latest"
 
 # [tools.json]
 jq = "latest"
@@ -130,8 +108,6 @@ herdr = "latest"
 "npm:@drawio/mcp" = "latest"
 
 # [tools.ai.skills]
-# hunk-review は入れない: ~/.claude/skills/hunk-review は自作ローダー(mise [dotfiles])で、
-# npm:hunkdiff の版に合わせてある。
 "skill:herdrdev/herdr" = { version = "latest", skills = ["herdr"] }
 "skill:vercel-labs/skills" = { version = "latest", skills = ["find-skills"] }
 "skill:yusukebe/ax" = { version = "latest", skills = ["ax"] }
@@ -154,18 +130,13 @@ packer = "latest"
 cloudflared = "latest"
 
 # [tools.cli]
-ripgrep = "latest"
-ast-grep = "latest"
-fd = "latest"
 fzf = "latest"
 eza = "latest"
 bat = "latest"
-zoxide = "latest"
 ghq = "latest"
 # zsh plugins (~/.config/sheldon/plugins.toml); ~/.zshrc runs `sheldon source`
 sheldon = "latest"
 "github:kukv/octoscope" = "latest"
-"github:kukv/hedgehug" = "latest"
 "github:kukv/hashigo" = "latest"
 
 # [tools.aws]
