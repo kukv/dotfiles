@@ -43,6 +43,7 @@ run = "'{{ config_root }}/bootstrap/local-files.sh'"
 [dotfiles]
 "~/.zshrc" = { source = "home/dot_zshrc.tera", mode = "template" }
 "~/.config/sheldon/plugins.toml" = { source = "home/dot_config/sheldon/plugins.toml", mode = "copy" }
+"~/.zshenv" = { source = "home/dot_zshenv.tera", mode = "template" }
 "~/.zprofile" = { source = "home/dot_zprofile.tera", mode = "template" }
 "~/.gitconfig" = { source = "home/dot_gitconfig.tera", mode = "template" }
 "~/.ssh" = { permissions = "0700" }

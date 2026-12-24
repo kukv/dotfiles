@@ -145,6 +145,12 @@ echo keep > "$h/.zprofile.local"
 in_home "$h" mise trust . >/dev/null 2>&1
 named "$h" mise bootstrap --only dotfiles --yes >/dev/null
 grep -q 'machine-local' "$h/.zshrc.local" || fail ".zshrc.local not created"
+grep -q 'machine-local' "$h/.zshenv.local" || fail ".zshenv.local not created"
+[ "$(mode "$h/.zshenv.local")" = 600 ] || fail ".zshenv.local mode"
+echo 'export ZSHENV_LOCAL=ok' > "$h/.zshenv.local"
+named "$h" mise bootstrap --only dotfiles --yes >/dev/null
+[ "$(cat "$h/.zshenv.local")" = 'export ZSHENV_LOCAL=ok' ] || fail ".zshenv.local was overwritten"
+grep -qxF '[ -f ~/.zshenv.local ] && source ~/.zshenv.local' "$h/.zshenv" || fail ".zshenv does not load .zshenv.local"
 [ "$(cat "$h/.zprofile.local")" = keep ] || fail ".zprofile.local was overwritten"
 if [ "$(uname -s)" = Darwin ]; then
   grep -q 'machine-local' "$h/.ssh/config.local" || fail ".ssh/config.local not created"
