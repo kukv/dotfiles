@@ -130,10 +130,6 @@ aws-cli = { version = "latest", symlink_bins = "true" }
 aws-sam = { version = "latest", symlink_bins = "true" }
 "npm:aws-cdk" = "latest"
 
-# [tools.localstack]
-"pipx:awscli-local" = "latest"
-"npm:aws-cdk-local" = "latest"
-
 # ==========================================================================
 # skills
 # ==========================================================================
