@@ -24,12 +24,10 @@ package_manager = "pnpm"
 [settings.pipx]
 uvx = true
 
-# ==========================================================================
-# plugins
-# ==========================================================================
-[plugins]
-# skill:<owner>/<repo> の backend。Claude Code のスキルを取得して ~/.claude/skills にリンクする
-skill = "https://github.com/kukv/mise-skill#v0.1.2"
+[settings.skills]
+# 既定は ~/.agents/skills か ~/.claude/skills の片方だけになるため、両方を明示する
+# (~/.claude/skills: Claude Code / ~/.agents/skills: Codex など Agent Skills 共通の置き場所)
+global_dirs = ["~/.claude/skills", "~/.agents/skills"]
 
 # ==========================================================================
 # env
@@ -107,17 +105,6 @@ herdr = "latest"
 "npm:@openai/codex" = "latest"
 "npm:@drawio/mcp" = "latest"
 
-# [tools.ai.skills]
-"skill:herdrdev/herdr" = { version = "latest", skills = ["herdr"] }
-"skill:vercel-labs/skills" = { version = "latest", skills = ["find-skills"] }
-"skill:yusukebe/ax" = { version = "latest", skills = ["ax"] }
-# タグの無いリポジトリは main のコミットに固定する。renovate が main の最新コミットへ追従させる (renovate.json)
-"skill:ast-grep/agent-skill" = { version = "ref:f2175aff21f20cfb8e2db30c28febeb3a2d42b61", skills = ["ast-grep", "ast-grep-outline"] }
-"skill:coji/natural-japanese" = "latest"
-"skill:nanaism/yomiyasu" = "latest"
-"skill:cloudflare/security-audit-skill" = "ref:c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
-"skill:cloudflare/skills" = { version = "ref:cbf893b954222276bf1af57e5f23379231e0efb9", skills = ["agents-sdk", "cloudflare", "cloudflare-email-service", "cloudflare-one", "cloudflare-one-migrations", "durable-objects", "sandbox-stable", "turnstile-spin", "web-perf", "workers-best-practices", "wrangler"] }
-
 # [tools.testing]
 "npm:playwright" = "latest"
 
@@ -147,3 +134,74 @@ aws-sam = { version = "latest", symlink_bins = "true" }
 # [tools.localstack]
 "pipx:awscli-local" = "latest"
 "npm:aws-cdk-local" = "latest"
+
+# ==========================================================================
+# skills
+# ==========================================================================
+# リリースのあるリポジトリはリリースタグのコミットに固定する。renovate がタグを追従させる (renovate.json)
+[skills.herdr]
+source = "github:herdrdev/herdr"
+ref = "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01" # v0.9.5
+
+[skills.ax]
+source = "github:yusukebe/ax"
+ref = "0ddd8a748ae2401ae344f536f6e8dded890fcdbf" # v0.1.25
+
+# natural-japanese と critical-thinking
+[skills.natural-japanese]
+source = "github:coji/natural-japanese"
+path = "skills/*"
+ref = "1fb57128a2f0d160e61320154226fdc86343ee2a" # v2.0.0
+
+[skills.yomiyasu]
+source = "github:nanaism/yomiyasu"
+ref = "c39bffbcac7461f8d93c4f7c0c379d691ad947bc" # v3.6.1
+
+# タグの無いリポジトリは main のコミットに固定する。renovate が main の最新コミットへ追従させる (renovate.json)
+[skills.security-audit]
+source = "github:cloudflare/security-audit-skill"
+ref = "ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
+
+[skills.agents-sdk]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.cloudflare]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.cloudflare-email-service]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.cloudflare-one]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.cloudflare-one-migrations]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.durable-objects]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.sandbox-stable]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.turnstile-spin]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.web-perf]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.workers-best-practices]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.wrangler]
+source = "github:cloudflare/skills"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
