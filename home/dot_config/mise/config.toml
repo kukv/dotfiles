@@ -100,7 +100,6 @@ rust = "latest"
 "github:crate-ci/cargo-release" = "latest"
 
 # [tools.ai]
-herdr = "latest"
 "github:yusukebe/ax" = "latest"
 "npm:@openai/codex" = "latest"
 "npm:@drawio/mcp" = "latest"
@@ -139,10 +138,6 @@ aws-sam = { version = "latest", symlink_bins = "true" }
 # skills
 # ==========================================================================
 # リリースのあるリポジトリはリリースタグのコミットに固定する。renovate がタグを追従させる (renovate.json)
-[skills.herdr]
-source = "github:herdrdev/herdr"
-ref = "2ecf19a92fc3a7fff75b6ce3655ef04f4625ec01" # v0.9.5
-
 [skills.ax]
 source = "github:yusukebe/ax"
 ref = "0ddd8a748ae2401ae344f536f6e8dded890fcdbf" # v0.1.25

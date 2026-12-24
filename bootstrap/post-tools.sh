@@ -35,29 +35,6 @@ chmod -R go-w "${XDG_DATA_HOME:-$HOME/.local/share}/sheldon"
 # (links it did not make, e.g. orca's, are left alone).
 mise skills sync --global --prune
 
-# herdr plugins: "<plugin_id> <repo>". Install dir layout differs across herdr
-# versions, so ask herdr what is installed. kukv.github-dash (moved to the
-# octoscope tool) and official.browser (deprecated upstream) no longer ship a
-# plugin manifest and cannot be installed.
-while read -r id repo; do
-  herdr plugin list 2>/dev/null </dev/null | grep -q "^- $id " || herdr plugin install "$repo" --yes </dev/null
-done <<'EOT'
-herdr-file-viewer smarzban/herdr-file-viewer
-EOT
-
-# herdr's Claude Code integration: provides ~/.claude/hooks/herdr-agent-state.sh,
-# which the SessionStart hook in home/dot_claude/settings.json calls. The
-# installer also appends its own absolute-path copy of that hook to
-# settings.json, so restore the deployed (repo-managed) settings afterwards.
-if ! herdr integration status </dev/null 2>/dev/null | grep -q '^claude: current'; then
-  settings="$HOME/.claude/settings.json"
-  backup=$(mktemp)
-  cp "$settings" "$backup"
-  herdr integration install claude </dev/null
-  cat "$backup" >"$settings"
-  rm -f "$backup"
-fi
-
 # Claude Code CLI (self-updating; install once).
 if ! command -v claude >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/claude" ]; then
   curl -fsSL https://claude.ai/install.sh | bash
