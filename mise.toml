@@ -56,7 +56,6 @@ run = "'{{ config_root }}/bootstrap/local-files.sh'"
 "~/.config/mise/config.toml" = { source = "home/dot_config/mise/config.toml", mode = "copy" }
 # These were never deployed (dot-prefixed sources were ignored); keep it that way.
 "~/.config/nvim" = { source = "home/dot_config/nvim", mode = "copy", exclude = ["/.gitignore", "/.neoconf.json"] }
-"~/Library/Application Support/iTerm2/DynamicProfiles/default_profile.json" = { source = "home/Library/Application Support/iTerm2/DynamicProfiles/default_profile.json", mode = "copy", variants = [{ os = "macos" }] }
 
 # ==========================================================================
 # bootstrap task (runs last in `mise bootstrap`, with [tools] on PATH)

@@ -3,7 +3,7 @@
 まっさらな Mac に、この dotfiles の mise bootstrap を適用する手順。
 
 - コマンドはそのまま貼れるように書いてある。シェル変数を使わないので、シェルを開き直しても途中の手順から続けられる。
-- 自分のユーザーで、デスクトップにログインした状態のターミナル(Terminal.app / iTerm2 など)で実行する。LaunchAgent は GUI ログインセッション(`gui/<uid>`)にしか登録できないため、SSH 経由では実行しない。
+- 自分のユーザーで、デスクトップにログインした状態のターミナル(Terminal.app など)で実行する。LaunchAgent は GUI ログインセッション(`gui/<uid>`)にしか登録できないため、SSH 経由では実行しない。
 
 ## 1. Xcode Command Line Tools を入れる
 
