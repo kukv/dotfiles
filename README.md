@@ -1,3 +1,5 @@
+テスト
+
 # dotfiles
 
 [mise](https://mise.jdx.dev/) の bootstrap で管理する個人 dotfiles です。
