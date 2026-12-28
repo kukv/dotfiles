@@ -42,7 +42,7 @@
     "defaultMode": "auto"
   },
   "sandbox": {
-    "excludedCommands": ["docker", "gh"]
+    "excludedCommands": ["docker *", "kubectl *", "mise install *", "mise -C * install *"]
   },
   "model": "opus[1m]",
   "statusLine": {
