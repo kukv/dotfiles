@@ -1,0 +1,8 @@
+# Same as "Bash(op *)" in permissions.deny of home/dot_claude/settings.json.
+prefix_rule(
+    pattern = ["op"],
+    decision = "forbidden",
+    justification = "1Password の中身は読まない。秘密情報が要るときは利用者に頼む。",
+    match = ["op item get x"],
+    not_match = ["open ."],
+)

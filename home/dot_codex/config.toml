@@ -1,6 +1,38 @@
-personality = "pragmatic"
-model = "gpt-5.5"
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
+
+# Like Claude Code's auto mode: work inside the sandbox, and let the reviewer agent
+# judge anything that has to leave it (docker, kubectl, git push, ...).
+approval_policy = "on-request"
+approvals_reviewer = "auto_review"
+default_permissions = "dev"
+
+# Secrets: keep in step with permissions.deny in home/dot_claude/settings.json.
+[permissions.dev]
+extends = ":workspace"
+
+[permissions.dev.filesystem]
+# Linux / WSL expands the ** globs below before the sandbox starts; deeper files are not denied there.
+glob_scan_max_depth = 6
+"~/.ssh" = "deny"
+"~/.aws/credentials" = "deny"
+"~/.netrc" = "deny"
+
+[permissions.dev.filesystem.":workspace_roots"]
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+"**/.envrc" = "deny"
+"**/secrets/**" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+"**/id_rsa" = "deny"
+"**/id_ed25519" = "deny"
+"**/.ssh/**" = "deny"
+"**/.aws/credentials" = "deny"
+"**/*credentials*.json" = "deny"
+"**/.netrc" = "deny"
+"**/*.p12" = "deny"
+"**/*.pfx" = "deny"
 
 [features]
 hooks = true

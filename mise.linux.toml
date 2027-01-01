@@ -34,7 +34,7 @@
 # ARM cross-compile toolchain
 "apt:qemu-system-arm" = "latest"
 "apt:g++-aarch64-linux-gnu" = "latest"
-# Claude Code sandbox
+# Claude Code / Codex sandbox
 "apt:bubblewrap" = "latest"
 "apt:socat" = "latest"
 
