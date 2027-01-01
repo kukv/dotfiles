@@ -2,7 +2,7 @@
 # touching a real machine. Targets:
 #   base: nothing preinstalled (end-to-end test of bootstrap/init.sh)
 #   dev:  mise + shellcheck (iterating on the bootstrap config)
-FROM ubuntu:26.04@sha256:2260313b31c8c011cd2eebe728008efac1b3982be73eb71348ea2648d2c0e09b AS base
+FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS base
 
 RUN apt-get update -y && \
     apt-get install -y --no-install-recommends \
