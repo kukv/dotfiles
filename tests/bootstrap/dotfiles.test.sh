@@ -37,6 +37,10 @@ apply() {
 check_common() {
   h="$1"
   [ -x "$h/.claude/scripts/statusline.py" ] || fail "statusline.py not executable"
+  cmp -s "$repo/home/AGENTS.md" "$h/.claude/CLAUDE.md" || fail ".claude/CLAUDE.md is not home/AGENTS.md"
+  cmp -s "$repo/home/AGENTS.md" "$h/.codex/AGENTS.md" || fail ".codex/AGENTS.md is not home/AGENTS.md"
+  grep -qx 'default_permissions = "dev"' "$h/.codex/config.toml" || fail ".codex/config.toml not deployed"
+  [ -f "$h/.codex/rules/dotfiles.rules" ] || fail ".codex/rules/dotfiles.rules not deployed"
   [ -f "$h/.config/nvim/init.lua" ] || fail "nvim not deployed"
   [ ! -e "$h/.config/nvim/.gitignore" ] || fail "nvim/.gitignore must not be deployed"
   [ ! -e "$h/.config/nvim/.neoconf.json" ] || fail "nvim/.neoconf.json must not be deployed"
@@ -157,6 +161,13 @@ if [ "$(uname -s)" = Darwin ]; then
 else
   [ ! -e "$h/.ssh/config.local" ] || fail ".ssh/config.local created without an ssh config"
 fi
+
+echo "== dotfiles: what Codex wrote into config.toml survives a re-apply"
+h="$tmp/codex"; mkdir -p "$h/.codex"
+printf 'model = "old"\n\n[projects."/x"]\ntrust_level = "trusted"\n' > "$h/.codex/config.toml"
+apply codex
+grep -qxF '[projects."/x"]' "$h/.codex/config.toml" || fail "trusted project lost from .codex/config.toml"
+if grep -qx 'model = "old"' "$h/.codex/config.toml"; then fail "managed key not updated in .codex/config.toml"; fi
 
 echo "== bootstrap: a quote in git_name is passed through safely"
 h="$tmp/quote"; mkdir -p "$h"

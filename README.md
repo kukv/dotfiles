@@ -21,7 +21,8 @@ dotfiles/
 └── docs/
 ```
 
-配置先と方式は `mise.toml` の `[dotfiles]` に書いてあります(copy / template。symlink は使いません)。
+配置先と方式は `mise.toml` の `[dotfiles]` に書いてあります(copy / template / merge。symlink は使いません)。
+`~/.codex/config.toml` だけは merge で、リポジトリに書いたキーだけを上書きし、Codex が書き込んだ内容(信頼済みプロジェクトなど)は残します。
 
 ## 適用方法
 
@@ -151,5 +152,6 @@ bootstrap が**初回に一度だけ生成**し(`bootstrap/local-files.sh`)、�
 - `~/.config/mise/config.toml`(ツールバージョン定義)
 - `~/.config/sheldon/plugins.toml`(zsh プラグイン)
 - `~/.config/nvim`(LazyVim、ベンダリング)
-- `~/.config/git/ignore`、`~/.claude`(CLAUDE.md / settings.json / スキル)、`~/.codex/config.toml`
+- `~/.config/git/ignore`、`~/.claude`(settings.json / statusline)、`~/.codex`(config.toml / rules)
+- `~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md`(どちらも `home/AGENTS.md` から配置。エージェント共通の指示はここだけを編集する)
 - macOS のみ: `~/.ssh/config`

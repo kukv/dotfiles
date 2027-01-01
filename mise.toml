@@ -50,7 +50,13 @@ run = "'{{ config_root }}/bootstrap/local-files.sh'"
 "~/.ssh/config" = { source = "home/dot_ssh/config.tera", mode = "template", permissions = "0600", variants = [{ os = "macos" }] }
 "~/.ssh/allowed_signers" = { source = "home/dot_ssh/allowed_signers.tera", mode = "template", remove_empty = true }
 "~/.claude" = { source = "home/dot_claude", mode = "copy" }
-"~/.codex/config.toml" = { source = "home/dot_codex/config.toml", mode = "copy" }
+# One set of instructions for every agent. Claude Code has no user-level AGENTS.md, so it gets the same file as CLAUDE.md.
+"~/.claude/CLAUDE.md" = { source = "home/AGENTS.md", mode = "copy" }
+"~/.codex/AGENTS.md" = { source = "home/AGENTS.md", mode = "copy" }
+# Codex writes its own state (trusted projects, plugins) into config.toml, so own only the keys in the source.
+"~/.codex/config.toml/shared" = { source = "home/dot_codex/config.toml", merge = true }
+# Not default.rules: Codex appends the commands you approve permanently to that one.
+"~/.codex/rules/dotfiles.rules" = { source = "home/dot_codex/rules/dotfiles.rules", mode = "copy" }
 "~/.config/git/ignore" = { source = "home/dot_config/git/ignore", mode = "copy" }
 "~/.config/mise/config.toml" = { source = "home/dot_config/mise/config.toml", mode = "copy" }
 # These were never deployed (dot-prefixed sources were ignored); keep it that way.
