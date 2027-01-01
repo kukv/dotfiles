@@ -36,3 +36,19 @@ glob_scan_max_depth = 6
 
 [features]
 hooks = true
+
+# Plugins. superpowers comes from its own repository because the official marketplace is
+# missing until Codex has been started once.
+[marketplaces.superpowers-dev]
+source_type = "git"
+source = "https://github.com/obra/superpowers.git"
+
+[plugins."superpowers@superpowers-dev"]
+enabled = true
+
+[marketplaces.diagram-design]
+source_type = "git"
+source = "https://github.com/cathrynlavery/diagram-design.git"
+
+[plugins."diagram-design@diagram-design"]
+enabled = true

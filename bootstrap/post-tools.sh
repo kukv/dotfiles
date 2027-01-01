@@ -40,10 +40,6 @@ if ! command -v claude >/dev/null 2>&1 && [ ! -x "$HOME/.local/bin/claude" ]; th
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 
-# Codex plugins (Claude Code declares its own in ~/.claude/settings.json). Both commands
-# are safe to re-run. superpowers comes from its own repository because the
-# official marketplace is missing until Codex has been started once.
-codex plugin marketplace add obra/superpowers
-codex plugin add superpowers@superpowers-dev
-codex plugin marketplace add cathrynlavery/diagram-design
-codex plugin add diagram-design@diagram-design
+# Codex plugins are declared in ~/.codex/config.toml; this fetches the marketplaces and
+# installs the enabled plugins.
+codex plugin marketplace upgrade

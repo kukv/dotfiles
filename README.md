@@ -154,5 +154,5 @@ bootstrap が**初回に一度だけ生成**し(`bootstrap/local-files.sh`)、�
 - `~/.config/nvim`(LazyVim、ベンダリング)
 - `~/.config/git/ignore`、`~/.claude`(settings.json / statusline)、`~/.codex`(config.toml / rules)
 - `~/.claude/CLAUDE.md` と `~/.codex/AGENTS.md`(どちらも `home/AGENTS.md` から配置。エージェント共通の指示はここだけを編集する)
-- Codex のプラグイン(superpowers / diagram-design。`bootstrap/post-tools.sh` で入れる)
+- Codex のプラグイン(superpowers / diagram-design。`home/dot_codex/config.toml` で宣言し、`bootstrap/post-tools.sh` が取得する)
 - macOS のみ: `~/.ssh/config`

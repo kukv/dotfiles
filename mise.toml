@@ -54,7 +54,8 @@ run = "'{{ config_root }}/bootstrap/local-files.sh'"
 "~/.claude/CLAUDE.md" = { source = "home/AGENTS.md", mode = "copy" }
 "~/.codex/AGENTS.md" = { source = "home/AGENTS.md", mode = "copy" }
 # Codex writes its own state (trusted projects, plugins) into config.toml, so own only the keys in the source.
-"~/.codex/config.toml/shared" = { source = "home/dot_codex/config.toml", merge = true }
+# prune: a key deleted from the source (e.g. a plugin) is deleted from the target too.
+"~/.codex/config.toml/shared" = { source = "home/dot_codex/config.toml", merge = true, prune = true }
 # Not default.rules: Codex appends the commands you approve permanently to that one.
 "~/.codex/rules/dotfiles.rules" = { source = "home/dot_codex/rules/dotfiles.rules", mode = "copy" }
 "~/.config/git/ignore" = { source = "home/dot_config/git/ignore", mode = "copy" }
