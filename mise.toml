@@ -66,5 +66,5 @@ run = "'{{ config_root }}/bootstrap/local-files.sh'"
 # bootstrap task (runs last in `mise bootstrap`, with [tools] on PATH)
 # ==========================================================================
 [tasks.bootstrap]
-description = "Post-tools setup: corepack, zsh plugins, agent skills, Claude Code"
+description = "Post-tools setup: corepack, zsh plugins, agent skills, Claude Code, Codex plugins"
 run = ["'{{ config_root }}/bootstrap/post-tools.sh'"]
