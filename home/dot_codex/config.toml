@@ -15,6 +15,9 @@ extends = ":workspace"
 # Linux / WSL expands the ** globs below before the sandbox starts; deeper files are not denied there.
 glob_scan_max_depth = 6
 "~/.ssh" = "deny"
+# Not secret, and git needs them inside the sandbox: push checks the host key, signing reads the public key.
+"~/.ssh/known_hosts" = "read"
+"~/.ssh/git_signing_key.pub" = "read"
 "~/.aws/credentials" = "deny"
 "~/.netrc" = "deny"
 
